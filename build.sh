@@ -1,5 +1,11 @@
 #!/bin/bash
 
+function die() {
+    local msg=$1
+    echo "ERROR: $msg"
+    exit 1
+}
+
 perlenv=perl-5.8.9@patchperl-packing
 
 cd $(dirname $0)
@@ -17,9 +23,8 @@ fi
 git clean -d -f
 git pull
 
-cpanm Devel::PatchPerl App::FatPacker || exit 1
+cpanm Devel::PatchPerl App::FatPacker || die "Failed to install dependencies"
 
-hash -r
 hash -r
 
 if [[ "$PERLBREW_ROOT/bin/patchperl" == $(which patchperl) ]]; then
@@ -33,6 +38,8 @@ fatpack packlists-for `cat fatpacker.trace` >packlists
 fatpack tree `cat packlists`
 (echo "#!/usr/bin/env perl"; fatpack file; cat `which patchperl`) > patchperl
 chmod +x patchperl
+
+(grep "Devel/PatchPerl.pm" patchperl >/dev/null) || die "The content of of fatpack-ed perl seems insuficcient."
 
 versions=$(perl -MApp::FatPacker -MDevel::PatchPerl -e 'print "patchperl: " . Devel::PatchPerl->VERSION . ", fatpacker: " . App::FatPacker->VERSION . "\n"')
 
