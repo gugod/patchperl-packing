@@ -6,7 +6,7 @@ function die() {
     exit 1
 }
 
-perlenv=perl-5.8.9@patchperl-packing
+perlenv=perl-5.38.2@patchperl-packing
 
 cd $(dirname $0)
 
