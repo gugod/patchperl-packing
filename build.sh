@@ -39,7 +39,11 @@ fi
 
 chmod +x patchperl
 
-(grep "Devel/PatchPerl.pm" patchperl >/dev/null) || die "The content of of fatpack-ed perl seems insuficcient."
+(
+    grep "File/pushd.pm"       patchperl >/dev/null && \
+    grep "Module/Pluggable.pm" patchperl >/dev/null && \
+    grep "Devel/PatchPerl.pm"  patchperl >/dev/null
+) || die "The content of of fatpack-ed perl seems insuficcient."
 
 versions=$(perl -MApp::FatPacker -MDevel::PatchPerl -e 'print "patchperl: " . Devel::PatchPerl->VERSION . ", fatpacker: " . App::FatPacker->VERSION . "\n"')
 
