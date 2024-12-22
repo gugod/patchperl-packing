@@ -32,11 +32,11 @@ if [[ "$PERLBREW_ROOT/bin/patchperl" == $(which patchperl) ]]; then
     exit 1
 fi
 
+(
+    echo "#!/usr/bin/env perl"
+    fatpack pack `which patchperl` | grep -v '^#!'
+) > patchperl
 
-fatpack trace `which patchperl`
-fatpack packlists-for `cat fatpacker.trace` >packlists
-fatpack tree `cat packlists`
-(echo "#!/usr/bin/env perl"; fatpack file; cat `which patchperl`) > patchperl
 chmod +x patchperl
 
 (grep "Devel/PatchPerl.pm" patchperl >/dev/null) || die "The content of of fatpack-ed perl seems insuficcient."
